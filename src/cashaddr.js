@@ -61,6 +61,7 @@ function decode(address) {
   var payloadData = fromUint5Array(payload.subarray(0, -8));
   var versionByte = payloadData[0];
   var hash = payloadData.subarray(1);
+  validate((versionByte & 0x80) === 0, 'Invalid version byte: ' + address + '.');
   validate(getHashSize(versionByte) === hash.length * 8, 'Invalid hash size: ' + address + '.');
   var type = getType(versionByte);
   return {
