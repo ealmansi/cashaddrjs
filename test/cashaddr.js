@@ -161,6 +161,15 @@ describe('cashaddr', () => {
       }, cashaddr.ValidationError);
     });
 
+    it('should fail when the version byte has the reserved bit set', () => {
+      // Per the cashaddr specification, the version byte's most significant
+      // bit is reserved and must be 0. This address has a valid checksum but
+      // a version byte of 0x80, so a conformant decoder must reject it.
+      assert.throws(() => {
+        cashaddr.decode('bitcoincash:sqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqc3zsmrpy');
+      }, cashaddr.ValidationError);
+    });
+
     it('should fail when given an address with mixed letter case', () => {
       assert.throws(() => {
         cashaddr.decode('bitcoincash:QPM2QSZNHKS23Z7629MMS6s4cwef74vcwvY22GDX6A');
